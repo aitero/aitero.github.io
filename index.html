@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token cost calculator with your own prices | aitero</title>
+<meta name="description" content="Enter your own token prices and usage to compare the monthly cost of several AI models, with a chart and break-even points.">
+<link rel="canonical" href="https://aitero.github.io/">
+<meta property="og:title" content="Token cost calculator">
+<meta property="og:description" content="Compare monthly AI model costs using your own prices, with a chart and break-even points.">
+<meta property="og:url" content="https://aitero.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d5ead7'/%3E%3Cpath d='M5 8h22M5 16h14M5 24h8' stroke='%23184a2c' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sheet">
+<header><h1>Token cost calculator</h1><p>Enter the prices from your provider's price page and how much you use. The rows below are made-up examples, not real prices.</p></header>
+<main>
+<form id="form" autocomplete="off">
+<fieldset id="usage"><legend>Your usage</legend>
+<div><label for="input">Input tokens per request</label><input id="input" inputmode="numeric" value="2,000"></div>
+<div><label for="cached">Of those, cached</label><input id="cached" inputmode="numeric" value="500"></div>
+<div><label for="output">Output tokens per request</label><input id="output" inputmode="numeric" value="400"></div>
+<div><label for="requests">Requests per month</label><input id="requests" inputmode="numeric" value="50,000"></div>
+<div><label for="symbol">Currency symbol</label><input id="symbol" maxlength="4" value="$"></div></fieldset>
+<table id="prices"><caption>Prices per million tokens</caption><thead><tr><th scope="col">Model</th><th scope="col">Input</th><th scope="col">Cached input</th><th scope="col">Output</th><th scope="col">Fixed per month</th><td></td></tr></thead><tbody id="rows"></tbody></table>
+<p class="hint">Leave cached input blank if there is no discount. Use fixed per month for a subscription or a server you rent.</p>
+<div class="acts"><button id="add" type="button">Add a model</button><button id="reset" type="button">Reset to the example</button></div>
+</form>
+<p id="err" role="alert"></p>
+<div id="results">
+<section aria-labelledby="rh"><h2 id="rh">Monthly cost</h2><p id="best" role="status"></p>
+<ul id="legend" aria-label="Chart colours"></ul><div id="chart"></div>
+<details><summary>Show the numbers</summary><div class="scroll" tabindex="0" role="region" aria-label="Cost table"><table id="numbers"><thead><tr><th scope="col">Model</th><th scope="col">Per request</th><th scope="col">Input</th><th scope="col">Cached</th><th scope="col">Output</th><th scope="col">Fixed</th><th scope="col">Month</th></tr></thead><tbody></tbody></table></div></details></section>
+<section aria-labelledby="bh"><h2 id="bh">Break-even</h2>
+<div class="pick"><label for="ma">Compare</label><select id="ma"></select><label for="mb">with</label><select id="mb"></select></div>
+<div id="even" aria-live="polite"></div></section>
+</div>
+</main>
+<footer><p>Taxes, free tiers, volume discounts and charges for writing to a cache are not included. Your numbers stay in this browser. Not affiliated with any model provider. <a href="https://github.com/aitero/aitero.github.io">Source on GitHub</a></p></footer>
+</div>
+<div id="tip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
