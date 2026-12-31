@@ -11,8 +11,16 @@
 <meta property="og:url" content="https://aitero.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d5ead7'/%3E%3Cpath d='M5 8h22M5 16h14M5 24h8' stroke='%23184a2c' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>aitero</strong> <span>Estimate a month of AI model costs from your own prices.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/aitero/aitero.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <div class="sheet">
 <header><h1>Token cost calculator</h1><p>Enter the prices from your provider's price page and how much you use. The rows below are made-up examples, not real prices.</p></header>
 <main>
@@ -37,6 +45,36 @@
 <div id="even" aria-live="polite"></div></section>
 </div>
 </main>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What is token pricing?</h2><div>
+<p class="gd-lead">AI models are usually priced by the token, a small piece of text that is often part of a word. You pay one price for the text you send (input) and another, normally higher, for the text you get back (output). Text that is sent again and again may be charged at a lower cached price.</p>
+<p>Because prices are quoted per million tokens, it is hard to picture a monthly bill. This calculator does that sum for up to 12 models, puts them in order and shows where one becomes cheaper than another. It holds no real prices: you copy those from your provider.</p>
+<h3>Who it’s for</h3>
+<ul><li>Teams choosing between two models</li><li>Founders pricing an AI feature</li><li>Anyone comparing pay-per-use with a rented server</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Describe one request</h3><p>Enter the input tokens, how many of those are cached, and the output tokens.</p></li>
+<li><h3>Say how often it happens</h3><p>Enter requests per month.</p></li>
+<li><h3>Type in the prices</h3><p>One row per model. Use the fixed monthly column for a subscription or a server.</p></li>
+<li><h3>Compare</h3><p>The chart shows what makes up each bill. Break-even shows the point where two models cost the same.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>One bill, worked out</h3><p class="gd-l">You enter</p><pre tabindex="0">2,000 input tokens, 500 of them cached
+400 output tokens, 50,000 requests
+Prices: $2.00 in, $0.50 cached, $8.00 out</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">Input $150.00
+Cached $12.50
+Output $160.00
+Total $322.50 a month</pre><p>The output is only a sixth of the tokens but half of the cost.</p></div>
+<div class="gd-ex"><h3>Rent a server or pay per use?</h3><p class="gd-l">You enter</p><pre tabindex="0">Same usage at $0.50 in, $3.00 out
+or a server at $250 a month</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">They cost the same at about 113,636 requests a month.</pre><p>Below that, paying per use is cheaper. All prices here are made up.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>How do I find my token counts?</h3>
+<p>Most providers return the counts with each response. Take an average over real requests, since guesses are often far off.</p>
+<h3>Why is my real bill different?</h3>
+<p>Taxes, free tiers, volume discounts, tiered prices and charges for writing to a cache are not included. Retries and test traffic also add up.</p>
+<h3>Are my prices uploaded?</h3>
+<p>No. They are saved only in this browser.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>Taxes, free tiers, volume discounts and charges for writing to a cache are not included. Your numbers stay in this browser. Not affiliated with any model provider. <a href="https://github.com/aitero/aitero.github.io">Source on GitHub</a></p></footer>
 </div>
 <div id="tip" hidden></div>
